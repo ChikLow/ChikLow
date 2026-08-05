@@ -1,0 +1,17 @@
+{
+  "name": "AI Trader — демо-трейдинг з AI",
+  "short_name": "AI Trader",
+  "description": "Демо-трейдинг криптовалют з автоматичним аналізом ринку. Ставиться на iPhone як застосунок.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
