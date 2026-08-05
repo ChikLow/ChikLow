@@ -1,9 +1,13 @@
 name: Deploy AI Trader to GitHub Pages
 
+# Цей воркфлоу потрібен лише для режиму Pages «GitHub Actions».
+# GitHub дозволяє такий деплой тільки з основної гілки, тому тригер — main.
+# Якщо Pages налаштований у режимі «Deploy from a branch», воркфлоу не потрібен
+# узагалі: GitHub публікує гілку сам.
 on:
   push:
     branches:
-      - claude/ios-trading-ai-analysis-nr9rvk
+      - main
   workflow_dispatch:
 
 permissions:

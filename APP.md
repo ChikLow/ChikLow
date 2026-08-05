@@ -12,16 +12,20 @@
 ### Крок 1. Увімкнути GitHub Pages (робиться один раз, прямо з телефона)
 
 1. Відкрий у Safari: `https://github.com/ChikLow/ChikLow/settings/pages`
-2. У блоці **Build and deployment → Source** обери **GitHub Actions**.
-3. Готово. Після кожного пуша в гілку `claude/ios-trading-ai-analysis-nr9rvk`
-   сайт збирається сам.
-4. Подивитись статус збірки: вкладка **Actions** у репозиторії.
+2. У блоці **Build and deployment → Source** обери **Deploy from a branch**.
+3. Нижче з'являться два списки: гілка → `claude/ios-trading-ai-analysis-nr9rvk`,
+   папка → `/ (root)`. Тисни **Save**.
+4. Через 1–2 хвилини сайт буде на **https://chiklow.github.io/**
+   (статус збірки — на вкладці **Actions**).
 
-Адреса сайту буде: **https://chiklow.github.io/**
-
-> Альтернатива без Actions: у тому ж меню Pages обрати
-> **Deploy from a branch** → гілка `claude/ios-trading-ai-analysis-nr9rvk`
-> → папка `/ (root)`.
+> **Чому саме «Deploy from a branch», а не «GitHub Actions»?**
+> Режим «GitHub Actions» дозволяє публікацію тільки з основної гілки (`main`).
+> Поки застосунок лежить в окремій гілці, деплой через Actions блокується
+> правилами оточення `github-pages`. Режим «Deploy from a branch» такого
+> обмеження не має і публікує будь-яку гілку.
+>
+> Якщо потім зіллєш гілку в `main` — можна перемкнутись на «GitHub Actions»,
+> воркфлоу `.github/workflows/pages.yml` уже готовий і спрацює сам.
 
 ### Крок 2. Поставити як застосунок
 
