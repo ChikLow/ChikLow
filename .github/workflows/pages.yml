@@ -24,7 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # enablement: true вмикає GitHub Pages автоматично, якщо він ще вимкнений,
+      # щоб не треба було лізти в налаштування руками
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
