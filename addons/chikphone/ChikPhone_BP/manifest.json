@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ЧікФон — поведінка",
+    "description": "Телефон у Minecraft: контакти, повідомлення, GPS, годинник, погода, ліхтарик, калькулятор.",
+    "uuid": "506c56a0-8f17-4a42-9eaa-76fbd0d0e16e",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e6ab5bd6-138d-44b2-9ea3-ca16243bc838",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "4b7cb261-3640-487d-b55b-3f688501d129",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "97e11fb0-57f5-43b6-b476-d05b7cd0b8da",
+      "version": [1, 0, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
+    }
+  ],
+  "metadata": {
+    "authors": ["ChikLow"]
+  }
+}

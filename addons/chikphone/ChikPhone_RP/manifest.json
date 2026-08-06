@@ -1,0 +1,20 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ЧікФон — ресурси",
+    "description": "Текстури для ЧікФона.",
+    "uuid": "97e11fb0-57f5-43b6-b476-d05b7cd0b8da",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4c06be62-67b0-4e43-a596-7bf99c9e93f9",
+      "version": [1, 0, 0]
+    }
+  ],
+  "metadata": {
+    "authors": ["ChikLow"]
+  }
+}
