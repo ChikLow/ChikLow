@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "chikphone",
+  "version": "${version}",
+  "name": "ChikPhone",
+  "description": "A craftable smartphone for Minecraft: contacts, messages, GPS, camera, weather, calculator and more.",
+  "authors": [
+    "ChikLow"
+  ],
+  "contact": {
+    "sources": "https://github.com/ChikLow/ChikLow"
+  },
+  "license": "MIT",
+  "icon": "assets/chikphone/textures/item/phone.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.chiklow.chikphone.ChikPhone"
+    ],
+    "client": [
+      "com.chiklow.chikphone.client.ChikPhoneClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
