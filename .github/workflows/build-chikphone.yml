@@ -1,0 +1,47 @@
+name: Build ChikPhone
+
+on:
+  push:
+    branches:
+      - 'claude/minecraft-phone-mod-**'
+    paths:
+      - 'mods/chikphone/**'
+      - '.github/workflows/build-chikphone.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build mod
+        working-directory: mods/chikphone
+        run: gradle build --stacktrace --no-daemon
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: chikphone-jar
+          path: mods/chikphone/build/libs/*.jar
+          if-no-files-found: error
+
+      # Printed so the jar can be reconstructed straight from the run log.
+      - name: Encode jar into the log
+        run: |
+          jar=$(ls mods/chikphone/build/libs/chikphone-*.jar | grep -v -e sources -e dev | head -n1)
+          echo "jar: $jar ($(stat -c%s "$jar") bytes, sha256 $(sha256sum "$jar" | cut -d' ' -f1))"
+          echo "===BASE64-BEGIN==="
+          base64 -w 120 "$jar"
+          echo "===BASE64-END==="
