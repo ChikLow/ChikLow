@@ -1,6 +1,6 @@
 - 👋 Hi, I’m @ChikLow
 - 👀 I’m interested in coding
-- 🌱 I’m currently learning tg bots
+- 🌱 I’m currently learning AI content making
 - 💞️ I’m looking to collaborate on everything
 - 📫 How to reach me @ChikLow (tg)
 - ⚡ Fun fact: rr50
