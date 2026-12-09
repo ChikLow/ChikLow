@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Trader">
+<meta name="description" content="Демо-трейдинг з AI-аналізом ринку. Працює як застосунок на iPhone.">
+<title>AI Trader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tick">
+    <button id="symbolBtn" class="symbol" aria-label="Обрати монету">
+      <span id="symbolName">BTC/USDT</span><span class="caret">▾</span>
+    </button>
+    <div class="price-wrap">
+      <div id="price" class="price">—</div>
+      <div id="change" class="change">—</div>
+    </div>
+  </div>
+  <div id="tfRow" class="tf-row">
+    <button class="tf" data-tf="5m">5х</button>
+    <button class="tf" data-tf="15m">15х</button>
+    <button class="tf active" data-tf="1h">1г</button>
+    <button class="tf" data-tf="4h">4г</button>
+    <button class="tf" data-tf="1d">1д</button>
+  </div>
+  <div id="src" class="src">завантаження…</div>
+</header>
+
+<main>
+  <!-- ───────── Ринок ───────── -->
+  <section id="view-market" class="view active">
+    <div class="card chart-card">
+      <canvas id="chart" height="440"></canvas>
+    </div>
+    <div class="grid" id="indGrid"></div>
+    <div class="card levels">
+      <h3>Рівні</h3>
+      <div class="lv-row"><span>Опір</span><b id="lvRes">—</b></div>
+      <div class="lv-row"><span>Підтримка</span><b id="lvSup">—</b></div>
+      <div class="lv-row"><span>ATR (волатильність)</span><b id="lvAtr">—</b></div>
+    </div>
+  </section>
+
+  <!-- ───────── AI ───────── -->
+  <section id="view-ai" class="view">
+    <button id="analyzeBtn" class="big-btn">Аналізувати ринок</button>
+    <div id="aiResult" class="ai-empty card">
+      Натисни кнопку — вбудований аналітичний рушій порахує індикатори,
+      знайде рівні й видасть сигнал з рівнями входу, стопа й тейку.
+      <br><br>
+      Якщо додаси ключ Claude API у вкладці «Ще» — зверху буде ще й текстовий
+      розбір від AI.
+    </div>
+  </section>
+
+  <!-- ───────── Торги ───────── -->
+  <section id="view-trade" class="view">
+    <div class="card balance-card">
+      <div class="bal-line"><span>Баланс</span><b id="balance">$0</b></div>
+      <div class="bal-line"><span>Вільно</span><b id="freeCash">$0</b></div>
+      <div class="bal-line"><span>Незакритий P&L</span><b id="openPnl">$0</b></div>
+    </div>
+
+    <div class="card order-card">
+      <label class="lbl">Розмір позиції, $</label>
+      <input id="orderSize" type="number" inputmode="decimal" value="500" min="1" step="10">
+      <div class="chips">
+        <button class="chip" data-pct="0.1">10%</button>
+        <button class="chip" data-pct="0.25">25%</button>
+        <button class="chip" data-pct="0.5">50%</button>
+        <button class="chip" data-pct="1">Все</button>
+      </div>
+      <label class="lbl">Плече</label>
+      <div class="chips" id="levChips">
+        <button class="chip active" data-lev="1">x1</button>
+        <button class="chip" data-lev="3">x3</button>
+        <button class="chip" data-lev="5">x5</button>
+        <button class="chip" data-lev="10">x10</button>
+      </div>
+      <div class="buysell">
+        <button id="buyBtn" class="buy">LONG ↑</button>
+        <button id="sellBtn" class="sell">SHORT ↓</button>
+      </div>
+      <div id="orderMsg" class="order-msg"></div>
+    </div>
+
+    <h3 class="sec-title">Відкриті позиції</h3>
+    <div id="positions" class="pos-list"></div>
+  </section>
+
+  <!-- ───────── Ще ───────── -->
+  <section id="view-more" class="view">
+    <div class="card stats-card" id="stats"></div>
+
+    <h3 class="sec-title">Історія угод</h3>
+    <div id="history" class="pos-list"></div>
+
+    <h3 class="sec-title">Ключ Claude API (необов'язково)</h3>
+    <div class="card">
+      <p class="hint">
+        Ключ зберігається лише в пам'яті твого браузера (localStorage) і йде
+        напряму до api.anthropic.com. Ніякого сервера посередині немає.
+        Без ключа застосунок працює — просто без текстового розбору від AI.
+      </p>
+      <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      <label class="lbl">Модель</label>
+      <select id="modelSel">
+        <option value="claude-opus-5">Claude Opus 5 (найрозумніша)</option>
+        <option value="claude-sonnet-5">Claude Sonnet 5 (швидша)</option>
+        <option value="claude-haiku-4-5">Claude Haiku 4.5 (найдешевша)</option>
+      </select>
+      <div class="buysell">
+        <button id="saveKey" class="buy">Зберегти</button>
+        <button id="clearKey" class="sell">Видалити ключ</button>
+      </div>
+      <div id="keyMsg" class="order-msg"></div>
+    </div>
+
+    <h3 class="sec-title">Скидання</h3>
+    <div class="card">
+      <p class="hint">Обнулити демо-рахунок: баланс повернеться до $10 000, всі позиції та історія зникнуть.</p>
+      <button id="resetBtn" class="sell wide">Скинути рахунок</button>
+    </div>
+
+    <p class="disclaimer">
+      Це демо-рахунок з віртуальними грошима. Реальні ордери нікуди не
+      відправляються. Сигнали AI — не фінансова порада.
+    </p>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="market"><span>📈</span>Ринок</button>
+  <button class="tab" data-view="ai"><span>🤖</span>AI</button>
+  <button class="tab" data-view="trade"><span>💵</span>Торги</button>
+  <button class="tab" data-view="more"><span>⚙️</span>Ще</button>
+</nav>
+
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-bg"></div>
+  <div class="sheet-body">
+    <h3>Обери ринок</h3>
+    <div id="symbolList"></div>
+    <button id="sheetClose" class="wide">Закрити</button>
+  </div>
+</div>
+
+<script src="assets/indicators.js"></script>
+<script src="assets/market.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/ai.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
